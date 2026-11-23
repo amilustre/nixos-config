@@ -17,6 +17,7 @@
     grim
     calibre
     thunderbird
+    vlc
     # Blender con su MCP (Blender Lab): lo usan omp y Pulpi (perfil taller).
     # uv lanza el servidor blender-mcp fijado por el plugin.
     blender
