@@ -18,6 +18,8 @@
     calibre
     thunderbird
     vlc
+    # Cliente Matrix (tuwunel en CT130, matrix.ilustre.es).
+    element-desktop
     # Blender con su MCP (Blender Lab): lo usan omp y Pulpi (perfil taller).
     # uv lanza el servidor blender-mcp fijado por el plugin.
     blender
