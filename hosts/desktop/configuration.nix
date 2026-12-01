@@ -148,15 +148,6 @@
   };
   services.blueman.enable = true;
 
-  # Los cascos BT se quedan siempre en A2DP (estéreo). Por defecto WirePlumber
-  # pasa a HSP/HFP (mono, 16 kHz) cuando una app de llamadas abre el micro;
-  # el micro de las llamadas es el de la webcam UGREEN o el de la placa.
-  services.pipewire.wireplumber.extraConfig."51-bluetooth-sin-autoswitch" = {
-    "wireplumber.settings" = {
-      "bluetooth.autoswitch-to-headset-profile" = false;
-    };
-  };
-
   # ===== SYNCTHING =====
   # Dispositivos y carpetas declarativos: lo añadido desde la GUI se borra al activar.
   services.syncthing = {
