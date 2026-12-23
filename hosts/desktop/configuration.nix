@@ -81,6 +81,20 @@
   # ("Timed out waiting for device /dev/nvme0n1p3"). Swap comprimida en RAM.
   zramSwap.enable = true;
 
+  # ===== SIN MEMORIA =====
+  # tmux mete cada panel en su propio scope de systemd, que por defecto lleva
+  # OOMPolicy=stop: si el kernel mata un solo proceso por falta de memoria,
+  # systemd cierra el panel entero (23-12-2026: un osmium de 13 GB cerró una
+  # sesión de omp). Con «continue» cae solo ese proceso, que es lo que ya hace
+  # logind con las sesiones de usuario. Vale también para los paneles abiertos.
+  systemd.user.units."tmux-spawn-.scope" = {
+    overrideStrategy = "asDropin";
+    text = ''
+      [Scope]
+      OOMPolicy=continue
+    '';
+  };
+
   # ===== BOOTLOADER =====
   boot.loader = {
     systemd-boot.enable = true;
