@@ -173,15 +173,31 @@
     openDefaultPorts = true;
     settings = {
       devices = {
-        CT119.id = "54LV6ZO-36GIUMX-NASJ6FC-GYD5MTT-LJZZX4D-3MO2YPL-H742HTH-QFVMEQ7";
+        CT110 = {
+          id = "475AOEQ-B6SLCEK-IGWTPKQ-KIZGXYA-OKKUXWR-AFMDPXB-MHBXJFV-ZCKF6QT";
+          addresses = [ "tcp://192.168.1.110:22000" "dynamic" ];
+        };
+        CT129 = {
+          id = "FQYY7KY-YBBBUJ7-B3QVGIV-YV35EUM-VHF6O2P-5KQGJN6-OX4KNEO-46MWTQU";
+          addresses = [ "tcp://192.168.1.129:22000" "dynamic" ];
+        };
         A001.id = "ITWC5Z2-X3MT3TO-XYOWLP5-UEGKBGM-UXTCB27-BKIPZJK-JH5UWRW-BLD7FAY";
       };
       folders = {
         pulpi-vault = {
           label = "Pulpi Vault";
           path = "/home/alexis/vault";
-          devices = [ "CT119" ];
+          devices = [ "CT110" "CT129" ]; # el A001 recibe el vault a través de CT110
           rescanIntervalS = 60;
+          versioning = {
+            type = "trashcan";
+            params.cleanoutDays = "60";
+          };
+          # Estado de ventanas de Obsidian: es de cada equipo y solo genera conflictos
+          ignorePatterns = [
+            "/.obsidian/workspace.json"
+            "/.obsidian/workspace-mobile.json"
+          ];
         };
         keepass = {
           id = "tvsjm-rqjhf"; # ID generado por Syncthing-Fork en el A001 (/sdcard/Keepass)
