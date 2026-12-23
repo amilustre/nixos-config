@@ -203,7 +203,7 @@
           id = "tvsjm-rqjhf"; # ID generado por Syncthing-Fork en el A001 (/sdcard/Keepass)
           label = "Keepass";
           path = "/home/alexis/keepass";
-          devices = [ "A001" ];
+          devices = [ "A001" "CT110" ];
         };
       };
     };
