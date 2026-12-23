@@ -183,7 +183,8 @@
   networking.hostName = "nixtopus";
   networking.networkmanager.enable = true;
 
-  # Dashboard trading-crypto (8090) accesible desde la LAN (móvil de Alexis)
+  # Accesibles desde la LAN (móvil de Alexis): dashboard trading-crypto (8090), Mando (9090, ~/Proyectos/mando) y
+  # servidores de desarrollo (9091 y 8899)
   networking.firewall.allowedTCPPorts = [ 8090 9090 9091 8899 ];
 
   system.stateVersion = "26.05";
