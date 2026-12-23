@@ -96,6 +96,7 @@ in
   };
 
   home.file.".config/waybar/config.jsonc".text = builtins.toJSON {
+    output = [ "HDMI-A-5" "DP-3" ];  # en el monitor virtual de la pantalla de la mesa (~/Proyectos/pantalla) no cabe
     layer = "top";
     position = "top";
     height = 30;
